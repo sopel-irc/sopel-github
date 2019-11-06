@@ -41,37 +41,37 @@ MARKDOWN_HEADING = re.compile(r'#+\s+')
 def fmt_url(s, row=None):
     if not row:
         row = current_row
-    return color(s, fg=row[3])
+    return color(s, fg=row.url_color)
 
 
 def fmt_tag(s, row=None):
     if not row:
         row = current_row
-    return color(s, fg=row[4])
+    return color(s, fg=row.tag_color)
 
 
 def fmt_repo(s, row=None):
     if not row:
         row = current_row
-    return color(s, fg=row[5])
+    return color(s, fg=row.repo_color)
 
 
 def fmt_name(s, row=None):
     if not row:
         row = current_row
-    return color(s, fg=row[6])
+    return color(s, fg=row.name_color)
 
 
 def fmt_hash(s, row=None):
     if not row:
         row = current_row
-    return color(s, fg=row[7])
+    return color(s, fg=row.hash_color)
 
 
 def fmt_branch(s, row=None):
     if not row:
         row = current_row
-    return color(s, fg=row[8])
+    return color(s, fg=row.branch_color)
 
 
 def fmt_short_comment_body(body):

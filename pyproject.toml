@@ -45,6 +45,7 @@ requires-python = ">=3.8, <4"
 dependencies = [
     "sopel>=8",
     "bottle~=0.12.0",
+    "sqlalchemy",  # `sopel` gets to choose the specific version
 ]
 
 [project.optional-dependencies]
