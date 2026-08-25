@@ -19,11 +19,11 @@ from collections.abc import Mapping
 import datetime
 import json
 import operator
-import re
 import requests
-import sys
+from urllib.parse import urlencode
+from urllib.error import HTTPError
 
-from sopel import plugin, tools
+from sopel import plugin
 from sopel.formatting import bold, color, monospace
 from sopel.tools.time import get_timezone, format_time, seconds_to_human
 from sopel.config.types import BooleanAttribute, StaticSection, ValidatedAttribute
@@ -31,14 +31,6 @@ from sopel.config.types import BooleanAttribute, StaticSection, ValidatedAttribu
 from . import formatting
 from .formatting import emojize
 from .webhook import setup_webhook, shutdown_webhook
-
-
-if sys.version_info.major < 3:
-    from urllib import urlencode
-    from urllib2 import HTTPError
-else:
-    from urllib.parse import urlencode
-    from urllib.error import HTTPError
 
 
 '''

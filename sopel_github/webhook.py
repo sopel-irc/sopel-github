@@ -17,10 +17,6 @@ Copyright 2019 dgw
 
 from __future__ import annotations
 
-from sopel import tools
-from sopel.formatting import bold, color
-from sopel.tools.time import get_timezone, format_time
-
 from .formatting import get_formatted_response
 from .formatting import fmt_repo
 from .formatting import fmt_name
@@ -40,8 +36,7 @@ def setup_webhook(sopel):
     port = sopel.config.github.webhook_port
 
     base = StoppableWSGIRefServer(host=host, port=port)
-    server = Thread(target=bottle.run, kwargs={'server': base})
-    server.setDaemon(True)
+    server = Thread(target=bottle.run, kwargs={'server': base}, daemon=True)
     server.start()
     sopel.memory['gh_webhook_server'] = base
     sopel.memory['gh_webhook_thread'] = server
@@ -89,11 +84,22 @@ class StoppableWSGIRefServer(bottle.ServerAdapter):
 
     def run(self, handler):
         from wsgiref.simple_server import make_server, WSGIRequestHandler
+
+        # BEGIN Claude-assisted tweaks (Sonnet 5, VS Code auto-selected)
+        # wsgiref never times out reads, so a stalled/half-open client
+        # connection can hang the server indefinitely without this.
+        handler_class = self.options.pop('handler_class', WSGIRequestHandler)
         if self.quiet:
-            class QuietHandler(WSGIRequestHandler):
+            class QuietHandler(handler_class):
                 def log_request(*args, **kw):
                     pass
-            self.options['handler_class'] = QuietHandler
+            handler_class = QuietHandler
+        # Claude defaulted to 60 seconds; dgw thinks 10 is more reasonable for
+        # our webhook listener since GitHub itself will give up pretty quickly.
+        handler_class.timeout = 10
+        self.options['handler_class'] = handler_class
+        # END Claude-assisted tweaks
+
         self.server = make_server(self.host, self.port, handler, **self.options)
         self.server.serve_forever()
 
