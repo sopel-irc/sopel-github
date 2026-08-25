@@ -36,8 +36,7 @@ def setup_webhook(sopel):
     port = sopel.config.github.webhook_port
 
     base = StoppableWSGIRefServer(host=host, port=port)
-    server = Thread(target=bottle.run, kwargs={'server': base})
-    server.setDaemon(True)
+    server = Thread(target=bottle.run, kwargs={'server': base}, daemon=True)
     server.start()
     sopel.memory['gh_webhook_server'] = base
     sopel.memory['gh_webhook_thread'] = server
