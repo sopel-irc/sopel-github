@@ -17,10 +17,6 @@ Copyright 2019 dgw
 
 from __future__ import annotations
 
-from sopel import tools
-from sopel.formatting import bold, color
-from sopel.tools.time import get_timezone, format_time
-
 from .formatting import get_formatted_response
 from .formatting import fmt_repo
 from .formatting import fmt_name
