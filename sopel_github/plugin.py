@@ -71,7 +71,11 @@ baseURL = (
 repoURL = baseURL + r'/?(?:#.*|(?!\S))'
 issueURL = baseURL + r'/(?:issues|pull)/(?P<num>[\d]+)(?:#issuecomment-(?P<eventID>[\d]+))?'
 commitURL = baseURL + r'/(?:commit)/(?P<commit>[A-z0-9\-]+)'
-contentURL = baseURL + r'/(?:blob|raw)/(?P<ref>[^/\s]+)/(?P<path>[^#\s]+)(?:#L(?P<start>\d+)(?:-L(?P<end>\d+))?)?'
+contentURL = baseURL + (
+    r'/(?:blob|raw)/(?P<ref>[^/\s]+)/(?P<path>[^?#\s]+)'
+    r'(?:\?[^#\s]*)?'
+    r'(?:#L(?P<start>\d+)(?:-L(?P<end>\d+))?)?'
+)
 
 
 class GitHubSection(StaticSection):
