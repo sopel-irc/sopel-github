@@ -36,6 +36,7 @@ current_payload = None
 LOGGER = tools.get_logger('github')
 
 MARKDOWN_HEADING = re.compile(r'#+\s+')
+HTML_COMMENT = re.compile(r'<!--.*?(?:-->|\Z)', re.DOTALL)
 
 
 def fmt_url(s, row=None):
@@ -78,13 +79,14 @@ def fmt_short_comment_body(body):
     if body is None or body.strip() == '':
         return '(empty comment)'
 
+    # Template comments can span lines or share a line with visible text.
+    body = HTML_COMMENT.sub('', body)
     lines = [
         line.strip()
         for line in body.splitlines()
-        if line
+        if line.strip()
         and line[0] != '>'  # Markdown quote
         and not MARKDOWN_HEADING.match(line)  # Markdown heading
-        and not line.startswith('<!-')  # commented out HTML-style
     ]
     # if there's nothing left, the comment is "empty"
     if not lines:
